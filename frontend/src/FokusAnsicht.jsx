@@ -1,24 +1,69 @@
 // FokusAnsicht.jsx
 // Tab 1: beantwortet die Fokusfrage mit Kernaussage, Karte und Balkendiagramm.
-// Aufbau: Frage + Antwort oben, darunter Karte | Diagramm nebeneinander, unten ein Hinweis.
+// Die Zahlen und das Diagramm-Rezept (Spec) kommen vom Backend.
 
+import { useState, useEffect } from "react";
 import Typography from "@mui/material/Typography";
 import { Karte } from "./Karte";
+import { VegaChart } from "./VegaChart";
 
-// VORÜBERGEHEND fest eingetragen (Auswertung Gesamtdatensatz).
-// Wird später durch eine Anfrage ans Backend ersetzt (/api/vergleich).
-// Die Liste ist nach Anstieg sortiert: grösster Anstieg zuerst.
-// november = Ø der Samstage 2./9./16./23.11.2024, weihnachten = 21.12.2024, anstieg in %
-const vergleich = [
-  { location_id: 670, name: "Lintheschergasse",       november: 27018, weihnachten: 38042, anstieg: 40.8 },
-  { location_id: 331, name: "Bahnhofstrasse (Nord)",  november: 56034, weihnachten: 73966, anstieg: 32.0 },
-  { location_id: 329, name: "Bahnhofstrasse (Mitte)", november: 65264, weihnachten: 75361, anstieg: 15.5 },
-  { location_id: 330, name: "Bahnhofstrasse (Süd)",   november: 31911, weihnachten: 34159, anstieg: 7.0 },
-];
+// Basis-URL des FastAPI-Backends
+const API = "http://localhost:8000/api";
 
 export const FokusAnsicht = () => {
-  // Die Liste ist sortiert (grösster Anstieg zuerst) → der erste Eintrag ist die Antwort.
-  // Später sortiert das Backend die Daten, bevor es sie schickt.
+  // State: Zahlen pro Standort (am Anfang leer), Diagramm-Spec (null = noch nicht geladen)
+  const [vergleich, setVergleich] = useState([]);
+  const [spec, setSpec] = useState(null);
+
+  // State für Feedback an die Nutzenden (wie swisstopo-Demo)
+  const [loading, setLoading] = useState(true);   // true = Daten werden noch geladen
+  const [error, setError] = useState(null);       // null = kein Fehler, sonst Fehlermeldung
+
+  // ---------------------------------------------------------------------------
+  // Zahlen vom Backend holen – leere Abhängigkeitsliste [] = nur EINMAL beim Start
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    fetch(`${API}/vergleich`)
+      .then((res) => {
+        // HTTP-Fehler (z. B. 404) landen nicht automatisch im catch → selbst prüfen
+        if (!res.ok) {
+          throw new Error(`HTTP-Fehler ${res.status}`);
+        }
+        return res.json();
+      })
+      .then((daten) => {
+        setVergleich(daten);
+        setLoading(false);
+      })
+      .catch((err) => {
+        setError(err.message);
+        setLoading(false);
+      });
+  }, []);
+
+  // ---------------------------------------------------------------------------
+  // Diagramm-Spec (Rezept ohne Daten) vom Backend holen – ebenfalls nur einmal
+  // ---------------------------------------------------------------------------
+  useEffect(() => {
+    fetch(`${API}/spec/vergleich`)
+      .then((res) => res.json())
+      .then((daten) => setSpec(daten))
+      .catch((err) => console.error("Spec konnte nicht geladen werden:", err));
+  }, []);
+
+  // Solange geladen wird oder ein Fehler auftrat: nur eine Meldung anzeigen
+  if (loading) {
+    return <p>Daten werden geladen …</p>;
+  }
+  if (error) {
+    return (
+      <p className="fehler">
+        Die Daten konnten nicht geladen werden. Läuft das Backend? ({error})
+      </p>
+    );
+  }
+
+  // Das Backend liefert die Liste sortiert (grösster Anstieg zuerst) → erster Eintrag = Antwort
   const gewinner = vergleich[0];
 
   return (
@@ -42,8 +87,11 @@ export const FokusAnsicht = () => {
         {/* Spalte 1: Karte – bekommt die Zahlen als Prop */}
         <Karte vergleich={vergleich} />
 
-        {/* Spalte 2: Balkendiagramm (folgt, sobald das Backend steht) */}
-        <div className="platzhalter">Hier kommt das Balkendiagramm hin.</div>
+        {/* Spalte 2: Balkendiagramm – erst anzeigen, wenn die Spec da ist.
+            name muss mit alt.NamedData(name="vergleich") im Backend übereinstimmen */}
+        <div>
+          {spec && <VegaChart spec={spec} data={vergleich} name="vergleich" />}
+        </div>
       </div>
 
       {/* Erklärung, welche Tage als Referenz verwendet wurden */}

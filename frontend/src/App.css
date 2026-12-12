@@ -101,3 +101,8 @@ body {
   width: 14px;
   height: 14px;
 }
+
+/* Fehlermeldung (z. B. wenn das Backend nicht läuft) */
+.fehler {
+  color: #b30000;
+}
