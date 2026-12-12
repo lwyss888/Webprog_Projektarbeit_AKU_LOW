@@ -74,3 +74,30 @@ body {
   font-size: 14px;
   color: grey;
 }
+
+/* =========================================================
+   Legende unter der Karte
+   ========================================================= */
+
+/* Alle Einträge nebeneinander */
+.legende {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* Ein Eintrag: Kästchen + Text nebeneinander */
+.legende-eintrag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Das farbige Kästchen */
+.legende-farbe {
+  width: 14px;
+  height: 14px;
+}
