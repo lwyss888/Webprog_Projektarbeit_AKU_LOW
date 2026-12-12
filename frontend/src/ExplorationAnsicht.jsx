@@ -18,7 +18,7 @@ const STANDORTE = [
 ];
 const JAHRE = ["2021", "2022", "2023", "2024", "2025"];
 const MONATE = [
-  { nr: "alle", name: "ganzes Jahr" },
+  { nr: "0", name: "ganzes Jahr" },
   { nr: "1", name: "Januar" },   { nr: "2", name: "Februar" },  { nr: "3", name: "März" },
   { nr: "4", name: "April" },    { nr: "5", name: "Mai" },      { nr: "6", name: "Juni" },
   { nr: "7", name: "Juli" },     { nr: "8", name: "August" },   { nr: "9", name: "September" },
@@ -31,7 +31,7 @@ const GRUPPEN = [
 ];
 
 // Startwerte der Filter – auch für den Zurücksetzen-Knopf 
-const standardFilter = { standort: "329", jahr: "2024", monat: "alle", gruppe: "alle" };
+const standardFilter = { standort: "329", jahr: "2024", monat: "0", gruppe: "alle" };
 
 export const ExplorationAnsicht = () => {
   // EIN State-Objekt für alle Filter (Object-State wie in Übung 7)
