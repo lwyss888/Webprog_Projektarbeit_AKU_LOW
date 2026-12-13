@@ -88,7 +88,7 @@ def als_json(daten):
 
 
 # ---------------------------------------------------------------------------
-# Endpunkt 1: Diagramm-Specs ohne Daten (Variante B)
+# Endpunkt 1: Diagramm-Specs ohne Daten
 # Aufruf z. B.: /api/spec/tage
 # ---------------------------------------------------------------------------
 @app.get("/api/spec/{diagramm}")
@@ -119,11 +119,15 @@ def spec(diagramm: str):
             alt.Chart(alt.NamedData(name="tage"))
             .mark_line(point=True)
             .encode(
-                x=alt.X("datum:T", title="Datum"),
-                y=alt.Y("n:Q", title="Passanten pro Tag"),
+                x=alt.X(
+                    "datum:T",
+                    title="Datum",
+                    axis=alt.Axis(format="%d.%m.", labelAngle=0),
+                ),
+                y=alt.Y("n:Q", title="Anzahl Personen pro Tag"),
                 tooltip=[
                     alt.Tooltip("datum:T", title="Datum", format="%d.%m.%Y"),
-                    alt.Tooltip("n:Q", title="Passanten", format=","),
+                    alt.Tooltip("n:Q", title="Anzahl Personen", format=","),
                 ],
             )
             .properties(width="container", height=250)
@@ -136,10 +140,10 @@ def spec(diagramm: str):
             .mark_bar()
             .encode(
                 x=alt.X("stunde:O", title="Stunde"),
-                y=alt.Y("n:Q", title="Ø Passanten pro Stunde"),
+                y=alt.Y("n:Q", title="Ø Personen pro Stunde"),
                 tooltip=[
                     alt.Tooltip("stunde:O", title="Stunde"),
-                    alt.Tooltip("n:Q", title="Ø Passanten"),
+                    alt.Tooltip("n:Q", title="Ø Personen"),
                 ],
             )
             .properties(width="container", height=250)
