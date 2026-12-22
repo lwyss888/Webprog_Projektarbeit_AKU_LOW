@@ -1,6 +1,4 @@
-// ExplorationAnsicht.jsx
-// Tab 2: Exploration – links die Filter, rechts zwei Diagramme (siehe .exploration-raster in App.css).
-// Bei jeder Filteränderung werden neue Daten vom Backend geholt; die Diagramme tauschen nur die Daten aus.
+// Tab 2: Exploration – links die Filter, rechts zwei Diagramme
 
 import { useState, useEffect } from "react";
 import TextField from "@mui/material/TextField";
@@ -34,11 +32,10 @@ const GRUPPEN = [
   { wert: "kinder", name: "Kinder" },
 ];
 
-// Startwerte der Filter – auch für den Zurücksetzen-Knopf (wie "leereAdresse" in Übung 7)
+
 const standardFilter = { standort: "329", jahr: "2024", monat: "0", gruppe: "alle" };
 
 export const ExplorationAnsicht = () => {
-  // EIN State-Objekt für alle Filter (Object-State wie in Übung 7)
   const [filter, setFilter] = useState(standardFilter);
 
   // State für die beiden Diagramme: Specs (Rezepte) und Daten
@@ -50,9 +47,7 @@ export const ExplorationAnsicht = () => {
   // State für Fehlermeldungen (null = kein Fehler)
   const [error, setError] = useState(null);
 
-  // ---------------------------------------------------------------------------
-  // Specs EINMAL beim Start laden (leere Abhängigkeitsliste)
-  // ---------------------------------------------------------------------------
+
   useEffect(() => {
     fetch(`${API}/spec/tage`)
       .then((res) => res.json())
@@ -65,11 +60,9 @@ export const ExplorationAnsicht = () => {
       .catch((err) => setError(err.message));
   }, []);
 
-  // ---------------------------------------------------------------------------
-  // Daten bei JEDER Filteränderung neu laden (filter in der Abhängigkeitsliste)
-  // ---------------------------------------------------------------------------
+
   useEffect(() => {
-    // Query-Parameter aus den Filtern zusammensetzen (Template String)
+    // Query-Parameter aus den Filtern zusammensetzen
     const parameter = `standort=${filter.standort}&jahr=${filter.jahr}&monat=${filter.monat}&gruppe=${filter.gruppe}`;
 
     fetch(`${API}/tage?${parameter}`)
@@ -93,7 +86,7 @@ export const ExplorationAnsicht = () => {
       .catch((err) => setError(err.message));
   }, [filter]);
 
-  // Name des gewählten Standorts für die Überschriften suchen
+
   const standortName = STANDORTE.find((s) => s.id === filter.standort).name;
   const monatName = MONATE.find((m) => m.nr === filter.monat).name;
   const gruppeName = GRUPPEN.find((g) => g.wert === filter.gruppe).name;
@@ -104,7 +97,6 @@ export const ExplorationAnsicht = () => {
       <Stack spacing={2}>
         <Typography variant="h6">Filter</Typography>
 
-        {/* Standort: Spread-Operator kopiert alle Filter, ändert nur "standort" */}
         <TextField
           select
           label="Standort"
@@ -116,7 +108,7 @@ export const ExplorationAnsicht = () => {
           ))}
         </TextField>
 
-        {/* Jahr */}
+
         <TextField
           select
           label="Jahr"
@@ -128,7 +120,7 @@ export const ExplorationAnsicht = () => {
           ))}
         </TextField>
 
-        {/* Monat */}
+
         <TextField
           select
           label="Monat"
@@ -140,7 +132,7 @@ export const ExplorationAnsicht = () => {
           ))}
         </TextField>
 
-        {/* Gruppe */}
+
         <TextField
           select
           label="Gruppe"
@@ -152,12 +144,10 @@ export const ExplorationAnsicht = () => {
           ))}
         </TextField>
 
-        {/* Zurücksetzen: alle Filter wieder auf die Startwerte */}
         <Button variant="outlined" onClick={() => setFilter(standardFilter)}>
           Zurücksetzen
         </Button>
 
-        {/* Hinweis auf Datenlücken */}
         <p className="hinweis">
           Hinweis zu den Daten: Die Lintheschergasse wird erst seit 13.03.2024 gemessen.
           Bei der Bahnhofstrasse (Nord) fehlen Daten von 14.09.–23.12.2022 und
@@ -167,14 +157,12 @@ export const ExplorationAnsicht = () => {
 
       {/* Spalte 2 (Rest): Diagramme untereinander */}
       <Stack spacing={3}>
-        {/* Fehlermeldung, falls das Backend nicht erreichbar ist */}
         {error && (
           <p className="fehler">
             Die Daten konnten nicht geladen werden. Läuft das Backend? ({error})
           </p>
         )}
 
-        {/* Keine Daten für diese Auswahl (z. B. Lintheschergasse vor 2024) */}
         {!error && tage.length === 0 && (
           <p className="hinweis">
             Für diese Auswahl gibt es keine Messdaten. Bitte einen anderen Standort
@@ -182,10 +170,8 @@ export const ExplorationAnsicht = () => {
           </p>
         )}
 
-        {/* Diagramme nur anzeigen, wenn Spec UND Daten da sind */}
         {tage.length > 0 && (
           <div>
-            {/* Überschrift zeigt die aktuelle Auswahl (Zustand sichtbar machen) */}
             <Typography variant="subtitle1">
               Passanten pro Tag – {standortName}, {monatName} {filter.jahr}, {gruppeName}
             </Typography>

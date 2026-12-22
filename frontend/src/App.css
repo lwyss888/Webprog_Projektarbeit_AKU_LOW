@@ -2,35 +2,31 @@
    Ganze Seite
    ========================================================= */
 
-/* Element-Selektoren: gelten für <html> und <body> */
 html,
 body {
-  margin: 0;                     /* Standard-Rand des Browsers entfernen */
+  margin: 0;                
   font-family: Arial, sans-serif;
 }
 
-/* =========================================================
-   Grundlayout: 2 Zeilen untereinander
-   ========================================================= */
 
 .app {
   display: grid;
-  grid-template-rows: auto 1fr;  /* Zeile 1: auto | Zeile 2: 1fr */
-  min-height: 100vh;             /* mindestens so hoch wie das Browserfenster */
+  grid-template-rows: auto 1fr;  
+  min-height: 100vh;
 }
 
-/* Zeile 1: Header – so hoch wie sein Inhalt (auto) */
+
 .header {
   grid-row: 1;
   display: flex;
   flex-direction: row;
-  justify-content: space-between; /* Titel links, Tabs rechts */
-  align-items: center;            /* vertikal mittig */
+  justify-content: space-between; 
+  align-items: center;           
   padding: 0 20px;
   border-bottom: 1px solid grey;
 }
 
-/* Zeile 2: Inhalt – bekommt den ganzen Rest (1fr) */
+
 .inhalt {
   grid-row: 2;
   padding: 20px;
@@ -40,10 +36,10 @@ body {
    Tab 1: Fokusfrage
    ========================================================= */
 
-/* 2 Spalten nebeneinander: Karte | Diagramm */
+
 .fokus-raster {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* Spalte 1: halbe Breite | Spalte 2: halbe Breite */
+  grid-template-columns: 1fr 1fr; 
   gap: 20px;
 }
 
@@ -51,10 +47,10 @@ body {
    Tab 2: Exploration
    ========================================================= */
 
-/* 2 Spalten nebeneinander: Filter | Diagramme */
+
 .exploration-raster {
   display: grid;
-  grid-template-columns: 250px 1fr; /* Spalte 1: Filter fest 250px | Spalte 2: Diagramme, Rest */
+  grid-template-columns: 250px 1fr; 
   gap: 20px;
 }
 
@@ -62,14 +58,14 @@ body {
    Hilfsklassen
    ========================================================= */
 
-/* Grauer Kasten für Inhalte, die noch fehlen */
+
 .platzhalter {
   border: 1px dashed grey;
   padding: 20px;
   color: grey;
 }
 
-/* Kleiner grauer Erklärtext, z. B. unter einem Diagramm */
+
 .hinweis {
   font-size: 14px;
   color: grey;
@@ -79,7 +75,7 @@ body {
    Legende unter der Karte
    ========================================================= */
 
-/* Alle Einträge nebeneinander */
+
 .legende {
   display: flex;
   flex-direction: row;
@@ -88,7 +84,7 @@ body {
   font-size: 14px;
 }
 
-/* Ein Eintrag: Kästchen + Text nebeneinander */
+
 .legende-eintrag {
   display: flex;
   flex-direction: row;
@@ -96,13 +92,13 @@ body {
   gap: 5px;
 }
 
-/* Das farbige Kästchen */
+
 .legende-farbe {
   width: 14px;
   height: 14px;
 }
 
-/* Fehlermeldung (z. B. wenn das Backend nicht läuft) */
+
 .fehler {
   color: #b30000;
 }
