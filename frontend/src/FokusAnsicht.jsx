@@ -44,7 +44,6 @@ export const FokusAnsicht = () => {
       .catch((err) => console.error("Spec konnte nicht geladen werden:", err));
   }, []);
 
-  // Solange geladen wird oder ein Fehler auftrat: nur eine Meldung anzeigen
   if (loading) {
     return <p>Daten werden geladen …</p>;
   }

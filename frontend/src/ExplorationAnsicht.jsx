@@ -93,7 +93,7 @@ export const ExplorationAnsicht = () => {
 
   return (
     <div className="exploration-raster">
-      {/* Spalte 1 (250px): Filter untereinander (Stack wie in Übung 9) */}
+      {/* Spalte 1 (250px): Filter untereinander */}
       <Stack spacing={2}>
         <Typography variant="h6">Filter</Typography>
 
@@ -155,7 +155,7 @@ export const ExplorationAnsicht = () => {
         </p>
       </Stack>
 
-      {/* Spalte 2 (Rest): Diagramme untereinander */}
+      {/* Spalte 2: Diagramme untereinander */}
       <Stack spacing={3}>
         {error && (
           <p className="fehler">
